@@ -1,0 +1,99 @@
+<mxfile host="app.diagrams.net" type="device"><diagram name="Chat — the turn" id="chat-flow">
+    <mxGraphModel dx="1600" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="ftitle" value="One chat turn" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#16202E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fsub" value="The model is called once, in the middle, and does one thing. Every decision either side of it is the agent's." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="900" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;1&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Trader types&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;a turn in the chat panel&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="230" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#1F5FA9&quot;&gt;2&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Agent folds&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;the write log &lt;b&gt;and&lt;/b&gt; the form as it now stands, into one snapshot&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="130" width="230" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;3&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Model reads it&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;against the snapshot and returns candidate values, with spans&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#93A0AF&quot;&gt;hosted on AI Mart&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="130" width="230" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#1F5FA9&quot;&gt;4&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Agent decides&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;runs the rules, appends writes with origins, updates the form, asks at most one question&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="820" y="130" width="230" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;5&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Trader confirms&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;or edits the form directly, which is just another write&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="130" width="230" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;6&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;GUI creates it&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;on SecOM's own path; order id appears in the form&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="130" width="230" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s6Z" value="" style="rounded=0;html=1;fillColor=#2F7D4F;strokeColor=none;" vertex="1" parent="s6">
+          <mxGeometry x="0" y="0" width="7" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="on confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#93A0AF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;verticalAlign=bottom;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="loop" value="repeats until the trader confirms — the log is append-only, the snapshot is recomputed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1F5FA9;strokeWidth=2;dashed=1;dashPattern=8 4;endArrow=block;endFill=1;fontSize=11.5;fontColor=#1F5FA9;exitX=0.5;exitY=1;entryX=0.5;entryY=1;verticalAlign=top;" edge="1" parent="1" source="s4" target="s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="380" />
+              <mxPoint x="155" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="fnote" value="Nothing is ever overwritten. A trader's direct edit is a write with origin &lt;b&gt;trader&lt;/b&gt;, which is how it both wins the next fold and survives in the audit trail.&lt;br&gt;&lt;br&gt;A value the agent proposed and the trader accepted carries origin &lt;b&gt;agent-proposed, confirmed&lt;/b&gt; — neither stated nor silently defaulted. That distinction cannot be reconstructed afterwards, so it belongs in the log from the first version." style="text;html=1;align=left;verticalAlign=top;fontSize=11.5;fontColor=#566475;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="820" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flegend" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="440" width="640" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="flgT" value="KEY" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#93A0AF;" vertex="1" parent="1">
+          <mxGeometry x="950" y="452" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="flgO" value="" style="rounded=0;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="950" y="486" width="26" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flgOt" value="our code decides here" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="986" y="486" width="200" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flgP" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="486" width="26" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flgPt" value="someone or something else" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1246" y="486" width="220" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="flgG" value="" style="rounded=0;html=1;fillColor=#2F7D4F;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="516" width="7" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="flgGt" value="green zone — no CID, and we never call it" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="968" y="516" width="400" height="18" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>

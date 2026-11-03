@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Email — the journey" id="email-journey">
+    <mxGraphModel dx="1600" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Order Capture — the email journey" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#16202E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="700" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sub" value="Target state — assumes 023 instrument resolution, 030 draft creation and 031 order type are in place. One pass, no loop: nothing decides its own next step." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="1100" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 1 ===== -->
+        <mxCell id="s1" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;1&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Email arrives&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;plugin or API; one request, one job id&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 2 ===== -->
+        <mxCell id="s2" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#1F5FA9&quot;&gt;2&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Parse &amp;amp; sanitise&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;body segmented; quoted thread, signature and disclaimer discarded; redaction unless CID is allowed&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="140" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 3 ===== -->
+        <mxCell id="s3" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;3&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Model extracts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;one call; candidate values with spans&lt;br&gt;&lt;br&gt;span check at the gate&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#93A0AF&quot;&gt;hosted on AI Mart&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="140" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 4 ===== -->
+        <mxCell id="s4" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#1F5FA9&quot;&gt;4&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Enrich&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;005 registry; instrument resolved against RDMSearch&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#2F7D4F&quot;&gt;→ green, via APIGEE&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="820" y="140" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 5 ===== -->
+        <mxCell id="s5" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#1F5FA9&quot;&gt;5&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Validate &amp;amp; map&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;validators, precedence and origins resolved; deny-list at the boundary&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="140" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== 6 ===== -->
+        <mxCell id="s6" value="&lt;font style=&quot;font-size:11px&quot; color=&quot;#93A0AF&quot;&gt;6&lt;/font&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px&quot;&gt;Draft created&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;createOrderRequest; URL returned, a person reviews and submits&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#2F7D4F&quot;&gt;→ green, via APIGEE&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="140" width="230" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== edges ===== -->
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== the human gate ===== -->
+        <mxCell id="gate" value="" style="endArrow=none;html=1;strokeColor=#C0392B;strokeWidth=2;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1325" y="120" as="sourcePoint"/>
+            <mxPoint x="1325" y="360" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gateLbl" value="the human gate&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;nothing is submitted&lt;br&gt;by the agent&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#C0392B;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1336" y="366" width="200" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="&lt;b&gt;One pass, no loop.&lt;/b&gt; The model is called once, at step 3, and does one thing: read this email and say what it found. Every decision either side of it — what to accept, what counts as unresolved, what reaches the payload — is in code, which is what makes the span check, the validators and the eval corpus possible at all.&lt;br&gt;&lt;br&gt;Compare &lt;b&gt;04 — Chat: the turn&lt;/b&gt;, drawn to the same grid. The model sits at step 3 there too; the only structural difference is that the chat journey repeats steps 1–4. That is the argument for sharing the rules and not the capture." style="text;html=1;align=left;verticalAlign=top;fontSize=11.5;fontColor=#566475;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="780" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== legend ===== -->
+        <mxCell id="lg" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="400" width="420" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgT" value="KEY" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#93A0AF;" vertex="1" parent="1">
+          <mxGeometry x="900" y="412" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgO" value="" style="rounded=0;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="900" y="446" width="26" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgOt" value="our code decides here" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="936" y="446" width="200" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgP" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="474" width="26" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgPt" value="someone or something else" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="936" y="474" width="240" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgG" value="→ green, via APIGEE" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#2F7D4F;" vertex="1" parent="1">
+          <mxGeometry x="900" y="502" width="180" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgGt" value="— the step leaves the red zone" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="502" width="260" height="16" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

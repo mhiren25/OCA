@@ -1,0 +1,170 @@
+<mxfile host="app.diagrams.net" type="device"><diagram name="Chat — components" id="chat-components">
+    <mxGraphModel dx="1600" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Order Capture — chat panel inside the SecOM GUI" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#16202E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="No component of ours reaches a green service. The two paths out of the workstation meet in the browser and nowhere else." style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="40" y="52" width="900" height="20" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="ws" value="TRADER'S WORKSTATION · CID CAPABLE" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C0392B;strokeWidth=1.5;dashed=1;dashPattern=8 5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=10;fontStyle=1;fontColor=#C0392B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="400" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gui" value="&lt;b style=&quot;font-size:14px&quot;&gt;SecOM GUI&lt;/b&gt; &lt;font style=&quot;font-size:10px&quot; color=&quot;#93A0AF&quot;&gt;(AAnnnn)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;order form · instrument search&lt;br&gt;draft creation&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#93A0AF&quot;&gt;already has everything we used to call&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="guiZ" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="gui">
+          <mxGeometry x="0" y="0" width="7" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="panel" value="&lt;b style=&quot;font-size:14px&quot;&gt;Chat Panel&lt;/b&gt; &lt;font style=&quot;font-size:10px&quot;&gt;(AAnnnn)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;embedded in the GUI&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#C0392B&quot;&gt;Red · calls APIGEE from the browser&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="70" y="340" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="panelZ" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="panel">
+          <mxGeometry x="0" y="0" width="7" height="130" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="gwIn" value="&lt;b style=&quot;font-size:20px&quot;&gt;APIGEE&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;ingress&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#93A0AF&quot;&gt;(AAnnnn)&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#C0392B&quot;&gt;Red · the only gateway&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5EEFA;strokeColor=#7A3FA0;strokeWidth=2;fontSize=12;fontColor=#7A3FA0;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="170" width="180" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="gwInZ" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="gwIn">
+          <mxGeometry x="0" y="0" width="7" height="310" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="agent" value="&lt;b style=&quot;font-size:15px&quot;&gt;Order Capture Agent&lt;br&gt;— Chat&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;(AAnnnn)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;session · REST&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#C0392B&quot;&gt;Red · Azure AKS&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="210" width="250" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="agentZ" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="agent">
+          <mxGeometry x="0" y="0" width="7" height="180" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="hist" value="&lt;b&gt;Chat History&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;the write log, not a transcript&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#C0392B&quot;&gt;Red · Azure · needs a retention owner&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;fontSize=12;fontColor=#1F5FA9;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="480" width="250" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="histZ" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="hist">
+          <mxGeometry x="0" y="0" width="7" height="120" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="aimart" value="&lt;b style=&quot;font-size:14px&quot;&gt;AI Mart&lt;/b&gt; &lt;font style=&quot;font-size:10px&quot; color=&quot;#93A0AF&quot;&gt;(AAnnnn)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;where the model is hosted&lt;br&gt;HTTPS · no logic of ours&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#C0392B&quot;&gt;Red · CID permitted&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="220" width="250" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="aimartZ" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="aimart">
+          <mxGeometry x="0" y="0" width="7" height="160" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="secom" value="&lt;b&gt;SecOM backend&lt;/b&gt; &lt;font style=&quot;font-size:10px&quot; color=&quot;#93A0AF&quot;&gt;(AAnnnn)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#566475&quot;&gt;its own path, unchanged&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#2F7D4F&quot;&gt;Green · on-prem · we never call it&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;fontSize=12;fontColor=#16202E;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="600" y="620" width="300" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="secomZ" value="" style="rounded=0;html=1;fillColor=#2F7D4F;strokeColor=none;" vertex="1" parent="secom">
+          <mxGeometry x="0" y="0" width="7" height="120" as="geometry" />
+        </mxCell>
+
+        
+        <mxCell id="eGuiPanel" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.44;exitY=1;entryX=0.44;entryY=0;" edge="1" parent="1" source="gui" target="panel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ePanelGui" value="client-side API" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#93A0AF;exitX=0.56;exitY=0;entryX=0.56;entryY=1;align=left;labelPosition=right;spacingLeft=6;" edge="1" parent="1" source="panel" target="gui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ePanelGw" value="client token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#157A4E;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#157A4E;exitX=1;exitY=0.5;entryX=0;entryY=0.71;verticalAlign=bottom;" edge="1" parent="1" source="panel" target="gwIn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eGwAgent" value="client token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#157A4E;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#157A4E;exitX=1;exitY=0.419;entryX=0;entryY=0.5;verticalAlign=bottom;" edge="1" parent="1" source="gwIn" target="agent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eAgentAi" value="technical account token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#96620A;strokeWidth=2;endArrow=block;endFill=1;fontSize=10;fontColor=#96620A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;verticalAlign=bottom;" edge="1" parent="1" source="agent" target="aimart">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eAgentAiZone" value="red → red" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontColor=#93A0AF;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="306" width="80" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eAgentHist" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1F5FA9;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="agent" target="hist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eGuiSecom" value="SecOM's own calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#566475;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;fontSize=10;fontColor=#93A0AF;exitX=1;exitY=0.16;entryX=0;entryY=0.5;align=right;labelPosition=left;spacingRight=8;" edge="1" parent="1" source="gui" target="secom">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="171" />
+              <mxPoint x="470" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        
+        <mxCell id="lg" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="440" width="420" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="lgT" value="KEY" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#93A0AF;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="452" width="200" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lzR" value="" style="rounded=0;html=1;fillColor=#C0392B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="486" width="7" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lzRt" value="Red — client identifying data permitted" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1148" y="486" width="320" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lzG" value="" style="rounded=0;html=1;fillColor=#2F7D4F;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="512" width="7" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lzGt" value="Green — does not support CID" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1148" y="512" width="320" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="loO" value="" style="rounded=0;html=1;fillColor=#E8F0FA;strokeColor=#1F5FA9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="546" width="26" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="loOt" value="owned by us" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1166" y="546" width="120" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="loT" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#C6D1DC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="546" width="26" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="loTt" value="owned by another team" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1336" y="546" width="180" height="16" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ltC" value="" style="endArrow=none;html=1;strokeColor=#157A4E;strokeWidth=2.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1130" y="588" as="sourcePoint" />
+            <mxPoint x="1158" y="588" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ltCt" value="client token" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1166" y="580" width="120" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ltT" value="" style="endArrow=none;html=1;strokeColor=#96620A;strokeWidth=2.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1300" y="588" as="sourcePoint" />
+            <mxPoint x="1328" y="588" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ltTt" value="technical account token" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#566475;" vertex="1" parent="1">
+          <mxGeometry x="1336" y="580" width="180" height="16" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lgNote" value="&lt;b&gt;(AAnnnn)&lt;/b&gt; is a placeholder for the Software ID.&lt;br&gt;RDMSearch and the Draft Order API are absent by design — both&lt;br&gt;capabilities are already in the GUI, client-side." style="text;html=1;align=left;verticalAlign=top;fontSize=10.5;fontColor=#93A0AF;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="614" width="390" height="50" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  
+  </mxfile>

@@ -320,3 +320,104 @@ Confirm or soften each:
    specified is built" is not.
 
 Both are also open `«FILL»` items in `claude/eval-and-harness-report.md`.
+
+---
+
+## Appendix · "Why didn't you train a model?"
+
+The question you are most likely to be pressed on, and the one where a thin
+answer costs the most credibility. Three lengths below — use the shortest
+one the room will accept.
+
+### The 20-second answer
+
+> Because fine-tuning wouldn't fix the errors we actually have. Most of what
+> goes wrong isn't the model misreading the email — it's reference data that
+> genuinely has two matching instruments, or the client not having said
+> something. Tuning doesn't touch either. And it would work against the one
+> property we rely on most, which is the model's willingness to say "the
+> client didn't state this" instead of filling the field in.
+
+### The two-minute answer — six reasons, strongest first
+
+**1 · It doesn't address our actual error profile.**
+Our failures fall into three buckets: extraction errors, where the model
+misread text; resolution errors, where reference data returned several
+plausible instruments; and rules errors, where the order type or expiry was
+ambiguous. Fine-tuning only helps the first bucket. «FILL: our breakdown is
+roughly X / Y / Z.» Spending months on the smallest bucket is not where the
+accuracy is.
+
+**2 · It works against the never-derive rule.**
+Supervised fine-tuning on email-to-order pairs teaches a model to produce
+complete, well-formed orders. The training signal rewards filling fields.
+Our design depends on the opposite — the model declining to fill a field
+when the client didn't say anything, so a human sees "unresolved" rather
+than a confident guess. We would be training against our own core control
+and then building validators to undo it.
+
+**3 · The corpus has one job and can't do two.**
+You cannot evaluate on data you trained on. Fine-tuning would mean splitting
+our «FILL: n» labelled emails into a training set and a held-out set,
+leaving us with a weaker model *and* weaker evidence about it. Realistically
+this task would want several thousand examples to beat a good prompt on a
+frontier model. Our corpus is sized to detect regressions, which is a
+different and much smaller requirement.
+
+**4 · It turns a vendor dependency into our model.**
+Today the model sits behind UBS Claves and swapping it is a configuration
+change plus an evaluation re-run. A fine-tuned model is a fork: every base
+model upgrade becomes a retraining project with its own revalidation.
+«FILL: confirm with Model Risk — fine-tuning likely moves this from a
+vendor tool to a model we own, with the documentation, validation and
+periodic review that implies.» That cost is ongoing and it is not technical.
+
+**5 · Behaviour moves from readable to unreadable.**
+With a prompt, anyone in review can read what the system was told, and a
+behaviour change is a diff. With a fine-tune the behaviour is in the
+weights — you cannot show someone why it did what it did, and you cannot
+diff last month's behaviour against this month's. Our entire trust story is
+that every value points at the words that produced it and every rule is in
+code you can read. Fine-tuning puts a chunk of behaviour somewhere nobody
+can inspect.
+
+**6 · The schema is still moving.**
+We have changed the capture model several times this year as we learned what
+the desk needs. A model fine-tuned against a schema that is still changing
+goes stale on contact. Tuning is something you do to a stable task.
+
+### If they push: when would you change your mind?
+
+*Name the conditions. It turns a position into a judgment.*
+
+> Four things would have to be true together. We'd have exhausted the
+> prompt, the validators and the enrichment — which we haven't. The residual
+> errors would have to be extraction errors rather than resolution or rules
+> errors. We'd need enough labelled data to train *and* keep a clean
+> held-out set, which is an order of magnitude more than we have. And the
+> schema would need to have stopped moving.
+>
+> There's also a fifth route I'd take seriously sooner: if latency becomes
+> the binding constraint, a smaller tuned model could cut generation time a
+> long way. That's a different argument from accuracy, and it's the one most
+> likely to actually arrive.
+
+### The honest counterpoint — have it ready
+
+Someone sharp will say fine-tuning could cut latency and cost
+substantially, and they're right. Generation dominates our round trip, and a
+small tuned model doing that work would be faster and cheaper per email.
+
+> That's true, and it's the strongest case for it. My answer is sequencing,
+> not principle: we'd be optimising a task we're still defining, against an
+> error profile we'd be guessing at. Get the task stable and the errors
+> understood, then that becomes a real option — and we'd have the corpus and
+> the harness already in place to prove whether it worked.
+
+### Worth doing before you present
+
+The one thing that would make this answer airtight is **the error
+breakdown** — what share of failures are extraction, resolution, and rules.
+With it, reason 1 stops being an assertion and becomes a measurement, and
+everything else follows from it. It is also cheap to produce from the
+existing eval run.
